@@ -1,0 +1,6 @@
+.Renviron
+config/
+.DS_Store
+README*
+informe modelo.docx
+README_files/

@@ -1,0 +1,22 @@
+# Credenciales — NUNCA subir al repositorio
+.Renviron
+*.env
+secrets.R
+
+# macOS
+.DS_Store
+
+# Archivos de despliegue con tokens de cuenta
+rsconnect/
+
+# Archivos temporales y generados
+*.docx
+*.pdf
+tmp/
+temp/
+
+# Cache de R
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj

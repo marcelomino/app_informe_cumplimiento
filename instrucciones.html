@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>instrucciones</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="instrucciones_files/libs/clipboard/clipboard.min.js"></script>
+<script src="instrucciones_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="instrucciones_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="instrucciones_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="instrucciones_files/libs/quarto-html/popper.min.js"></script>
+<script src="instrucciones_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="instrucciones_files/libs/quarto-html/anchor.min.js"></script>
+<link href="instrucciones_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="instrucciones_files/libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="instrucciones_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="instrucciones_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="instrucciones_files/libs/bootstrap/bootstrap-d6a003b94517c951b2d65075d42fb01b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+
+
+
+<section id="instrucciones-y-documentación-del-proyecto" class="level1">
+<h1>Instrucciones y Documentación del Proyecto</h1>
+</section>
+<section id="app-informe-de-cumplimiento-uer-umag" class="level1">
+<h1>App Informe de Cumplimiento — UER UMAG</h1>
+<blockquote class="blockquote">
+<p><strong>Propósito de este documento:</strong> Explicar paso a paso cómo se construyó esta aplicación, qué tecnologías se usan y por qué, y qué estudiar para profundizar en cada área. Está escrito para alguien que está aprendiendo desarrollo web con R.</p>
+</blockquote>
+<hr>
+<section id="índice" class="level2">
+<h2 class="anchored" data-anchor-id="índice">Índice</h2>
+<ol type="1">
+<li><a href="#1-qué-hace-esta-aplicación">¿Qué hace esta aplicación?</a></li>
+<li><a href="#2-estructura-de-archivos">Estructura de archivos</a></li>
+<li><a href="#3-tecnologías-implementadas">Tecnologías implementadas</a></li>
+<li><a href="#4-pasos-del-proceso-de-desarrollo">Pasos del proceso de desarrollo</a></li>
+<li><a href="#5-supabase-en-profundidad">Supabase en profundidad</a></li>
+<li><a href="#6-cómo-fluyen-los-datos-dentro-de-la-app">Cómo fluyen los datos dentro de la app</a></li>
+<li><a href="#7-conceptos-clave-de-rshiny-usados-aquí">Conceptos clave de R/Shiny usados aquí</a></li>
+<li><a href="#8-variables-de-entorno-y-seguridad">Variables de entorno y seguridad</a></li>
+<li><a href="#9-deployment-publicar-la-app">Deployment (publicar la app)</a></li>
+<li><a href="#10-áreas-de-estudio-recomendadas">Áreas de estudio recomendadas</a></li>
+</ol>
+<hr>
+</section>
+<section id="qué-hace-esta-aplicación" class="level2">
+<h2 class="anchored" data-anchor-id="qué-hace-esta-aplicación">1. ¿Qué hace esta aplicación?</h2>
+<p>La <strong>App Informe de Cumplimiento</strong> es una aplicación web desarrollada en R/Shiny para la Unidad de Estudios Regionales (UER) de la Universidad de Magallanes.</p>
+<p><strong>Problema que resuelve:</strong> Los profesionales contratados a honorarios deben entregar mensualmente un informe de cumplimiento de servicios en formato Word (.docx), con un formato específico institucional. Hacerlo manualmente en Word cada mes es repetitivo, propenso a errores de formato y difícil de estandarizar entre varios miembros del equipo.</p>
+<p><strong>Solución:</strong> Una interfaz web donde el profesional: 1. Selecciona su nombre (los datos del convenio y supervisor se llenan solos) 2. Define el período del informe 3. Registra sus actividades del mes con tipo, descripción e imágenes de evidencia 4. Opcionalmente sube una imagen de su firma 5. Hace clic en un botón y descarga el <code>.docx</code> terminado, listo para firmar e imprimir</p>
+<p><strong>Funcionalidad extra — Sesiones en la nube:</strong> Mediante Supabase, el usuario puede guardar su trabajo parcial y retomarlo desde otro dispositivo usando un código de 6 caracteres.</p>
+<hr>
+</section>
+<section id="estructura-de-archivos" class="level2">
+<h2 class="anchored" data-anchor-id="estructura-de-archivos">2. Estructura de archivos</h2>
+<pre><code>app_informe_cumplimiento/
+│
+├── app.R                 ← Aplicación principal (UI + Server + generación .docx)
+├── supabase.R            ← Módulo de persistencia en la nube (REST API)
+│
+├── config/
+│   └── equipo.yml        ← Datos del equipo: nombre, convenio, supervisor
+│
+├── Logo UMAG COLOR.png   ← Logo institucional insertado en el encabezado del .docx
+├── informe modelo.docx   ← Documento de referencia (formato original)
+│
+├── .Renviron             ← Credenciales privadas (NO se sube a Git/GitHub)
+├── .rscignore            ← Archivos excluidos al publicar en shinyapps.io
+│
+└── README.md             ← Instrucciones de instalación y uso</code></pre>
+<section id="el-archivo-.renviron" class="level3">
+<h3 class="anchored" data-anchor-id="el-archivo-.renviron">El archivo <code>.Renviron</code></h3>
+<pre><code>SUPABASE_URL=https://xxxxxx.supabase.co
+SUPABASE_ANON_KEY=eyJhbGci...</code></pre>
+<p>Este archivo define <strong>variables de entorno</strong>: variables que R lee al iniciar, pero que no están escritas directamente en el código. Esto es una buena práctica de seguridad: las credenciales nunca quedan expuestas en el código fuente.</p>
+</section>
+<section id="el-archivo-configequipo.yml" class="level3">
+<h3 class="anchored" data-anchor-id="el-archivo-configequipo.yml">El archivo <code>config/equipo.yml</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">equipo</span><span class="kw">:</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">nombre</span><span class="kw">:</span><span class="at">     </span><span class="st">"Claudio Marcelo Miño Ortiz"</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">convenio</span><span class="kw">:</span><span class="at">   </span><span class="st">"91075"</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">supervisor</span><span class="kw">:</span><span class="at"> </span><span class="st">"Felipe Lagos R."</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Es un archivo de configuración en formato <strong>YAML</strong>. Al separar los datos de configuración del código, podemos actualizar el equipo sin tocar <code>app.R</code>. El paquete <code>yaml</code> de R lo lee y lo convierte en una lista.</p>
+<hr>
+</section>
+</section>
+<section id="tecnologías-implementadas" class="level2">
+<h2 class="anchored" data-anchor-id="tecnologías-implementadas">3. Tecnologías implementadas</h2>
+<section id="r-el-lenguaje-base" class="level3">
+<h3 class="anchored" data-anchor-id="r-el-lenguaje-base">3.1 R — El lenguaje base</h3>
+<p>R es un lenguaje estadístico de código abierto, muy popular en ciencias, investigación y análisis de datos. Aunque no es un lenguaje web en su origen, el ecosistema de paquetes lo ha convertido en una plataforma completa para crear aplicaciones de datos.</p>
+<p><strong>¿Por qué R y no Python, JavaScript u otro?</strong> - El equipo ya usa R para análisis - El ecosistema R tiene herramientas maduras para generar documentos Word - Shiny permite crear interfaces web sin saber HTML/CSS/JS</p>
+<hr>
+</section>
+<section id="shiny-framework-de-aplicaciones-web-reactivas" class="level3">
+<h3 class="anchored" data-anchor-id="shiny-framework-de-aplicaciones-web-reactivas">3.2 Shiny — Framework de aplicaciones web reactivas</h3>
+<p><strong>Shiny</strong> (del paquete <code>shiny</code>) es el framework que convierte código R en una aplicación web interactiva. Es desarrollado por Posit (antes RStudio).</p>
+<section id="arquitectura-de-shiny" class="level4">
+<h4 class="anchored" data-anchor-id="arquitectura-de-shiny">Arquitectura de Shiny</h4>
+<p>Una app Shiny tiene dos partes fundamentales:</p>
+<pre><code>┌─────────────────────────────────────────┐
+│                  ui                     │  ← Define qué ve el usuario
+│   (layout, inputs, outputs)             │     (HTML generado por R)
+└─────────────────────────────────────────┘
+                    ↕
+┌─────────────────────────────────────────┐
+│                server                   │  ← Define qué hace la app
+│   (lógica, cálculos, reactividad)       │     (R ejecutándose en el servidor)
+└─────────────────────────────────────────┘</code></pre>
+<p><strong>Reactividad:</strong> El concepto central de Shiny. En lugar de ejecutar el código de arriba a abajo (como un script normal), Shiny actualiza automáticamente las salidas cuando cambian las entradas. Por ejemplo: si el usuario cambia el mes, la vista previa se actualiza sola sin que el usuario haga clic en “actualizar”.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ENTRADA: el usuario elige un mes</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">selectInput</span>(<span class="st">"mes"</span>, <span class="st">"Mes"</span>, <span class="at">choices =</span> MESES)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># SALIDA REACTIVA: se actualiza sola cuando cambia "mes"</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>output<span class="sc">$</span>vista_previa <span class="ot">&lt;-</span> <span class="fu">renderUI</span>({</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste</span>(<span class="st">"Período:"</span>, input<span class="sc">$</span>mes, input<span class="sc">$</span>anio)  <span class="co"># input$mes se lee aquí</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="reactivevalues-estado-mutable-de-la-sesión" class="level4">
+<h4 class="anchored" data-anchor-id="reactivevalues-estado-mutable-de-la-sesión"><code>reactiveValues</code> — Estado mutable de la sesión</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>rv <span class="ot">&lt;-</span> <span class="fu">reactiveValues</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">actividades  =</span> <span class="fu">list</span>(),   <span class="co"># lista de actividades del mes</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">img_counter  =</span> <span class="dv">0</span>,        <span class="co"># contador para resetear el fileInput</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">firma_path   =</span> <span class="cn">NULL</span>      <span class="co"># ruta local de la imagen de firma</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>reactiveValues</code> es como una “caja” donde guardamos datos que pueden cambiar durante la sesión y que, al cambiar, desencadenan actualizaciones en la UI. Es el equivalente al “estado” en frameworks como React o Vue.</p>
+<hr>
+</section>
+</section>
+<section id="bslib-ui-con-bootstrap-moderno" class="level3">
+<h3 class="anchored" data-anchor-id="bslib-ui-con-bootstrap-moderno">3.3 bslib — UI con Bootstrap moderno</h3>
+<p><strong>bslib</strong> proporciona componentes de interfaz basados en Bootstrap 5 (el framework CSS más popular del mundo) directamente desde R, sin necesidad de escribir HTML o CSS manualmente.</p>
+<p>Funciones usadas en este proyecto:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Función</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>page_sidebar()</code></td>
+<td>Crea el layout con sidebar fijo a la izquierda</td>
+</tr>
+<tr class="even">
+<td><code>sidebar()</code></td>
+<td>Define el panel lateral</td>
+</tr>
+<tr class="odd">
+<td><code>navset_card_tab()</code></td>
+<td>Crea pestañas con estilo de tarjeta</td>
+</tr>
+<tr class="even">
+<td><code>nav_panel()</code></td>
+<td>Cada pestaña individual</td>
+</tr>
+<tr class="odd">
+<td><code>card()</code></td>
+<td>Contenedor con sombra y bordes redondeados</td>
+</tr>
+<tr class="even">
+<td><code>card_header()</code></td>
+<td>Encabezado de la tarjeta</td>
+</tr>
+<tr class="odd">
+<td><code>bs_theme()</code></td>
+<td>Personaliza colores del tema (azul UMAG <code>#002060</code>)</td>
+</tr>
+<tr class="even">
+<td><code>layout_columns()</code></td>
+<td>Divide el espacio en columnas con proporciones</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="officer-generación-de-documentos-word-.docx" class="level3">
+<h3 class="anchored" data-anchor-id="officer-generación-de-documentos-word-.docx">3.4 officer — Generación de documentos Word (.docx)</h3>
+<p><strong>officer</strong> es el paquete que genera el documento Word. Toma instrucciones en R y las traduce al formato OOXML que usan los archivos <code>.docx</code>.</p>
+<section id="conceptos-fundamentales-de-officer" class="level4">
+<h4 class="anchored" data-anchor-id="conceptos-fundamentales-de-officer">Conceptos fundamentales de officer</h4>
+<p><strong><code>fp_text()</code> — Propiedades de texto:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fp_tit <span class="ot">&lt;-</span> <span class="fu">fp_text</span>(<span class="at">font.family =</span> <span class="st">"Arial"</span>, <span class="at">font.size =</span> <span class="dv">11</span>, <span class="at">bold =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>fp_sub <span class="ot">&lt;-</span> <span class="fu">fp_text</span>(<span class="at">font.family =</span> <span class="st">"Arial"</span>, <span class="at">font.size =</span> <span class="dv">8</span>, <span class="at">color =</span> <span class="st">"#555555"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Define cómo se verá el texto: fuente, tamaño, color, negrita, cursiva, subrayado.</p>
+<p><strong><code>fp_par()</code> — Propiedades de párrafo:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>pp_jst <span class="ot">&lt;-</span> <span class="fu">fp_par</span>(<span class="at">text.align =</span> <span class="st">"justify"</span>, <span class="at">line_spacing =</span> <span class="fl">1.15</span>,</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>                 <span class="at">padding.top =</span> <span class="dv">1</span>, <span class="at">padding.bottom =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Define cómo se distribuye el párrafo: alineación, interlineado, márgenes internos.</p>
+<p><strong><code>fpar()</code> y <code>ftext()</code> — Párrafos formateados:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">body_add_fpar</span>(<span class="fu">fpar</span>(</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ftext</span>(<span class="st">"NOMBRE PRESTADOR"</span>, fp_bod),</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ftext</span>(<span class="st">"</span><span class="sc">\t</span><span class="st">: "</span>,             fp_bod),</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ftext</span>(meta<span class="sc">$</span>nombre,        fp_bod),</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">fp_p =</span> pp_jst</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Permite combinar fragmentos de texto con diferentes formatos dentro de un mismo párrafo.</p>
+<p><strong><code>read_docx()</code> — Crear documento:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>doc <span class="ot">&lt;-</span> <span class="fu">read_docx</span>() <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">body_set_default_section</span>(<span class="fu">prop_section</span>(</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">page_size    =</span> <span class="fu">page_size</span>(<span class="at">width =</span> <span class="fl">8.5</span>, <span class="at">height =</span> <span class="dv">11</span>),   <span class="co"># carta</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">page_margins =</span> <span class="fu">page_mar</span>(<span class="at">top =</span> <span class="dv">1</span>, <span class="at">bottom =</span> <span class="dv">1</span>, ...)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  ))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Crea un documento Word vacío con tamaño carta y márgenes definidos.</p>
+<hr>
+</section>
+</section>
+<section id="flextable-tablas-dentro-del-.docx" class="level3">
+<h3 class="anchored" data-anchor-id="flextable-tablas-dentro-del-.docx">3.5 flextable — Tablas dentro del .docx</h3>
+<p><strong>flextable</strong> genera tablas altamente personalizadas dentro de documentos Word. En este proyecto se usa para dos propósitos específicos:</p>
+<ol type="1">
+<li><strong>Encabezado del documento:</strong> Una tabla de 2 columnas (logo | nombre institución) que imita exactamente el modelo institucional.</li>
+<li><strong>Bloque de firmas:</strong> Una tabla de 2 columnas donde a la izquierda va la imagen de la firma y a la derecha el espacio para el supervisor.</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>ft_hdr <span class="ot">&lt;-</span> <span class="fu">flextable</span>(hdr_data) <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">delete_part</span>(<span class="at">part =</span> <span class="st">"header"</span>) <span class="sc">|&gt;</span>   <span class="co"># elimina fila de encabezado de la tabla</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">merge_v</span>(<span class="at">j =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span>                 <span class="co"># combina celdas verticalmente</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">border_remove</span>() <span class="sc">|&gt;</span>                <span class="co"># quita todos los bordes</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">width</span>(<span class="at">j =</span> <span class="dv">1</span>, <span class="at">width =</span> <span class="fl">2.50</span>) <span class="sc">|&gt;</span>    <span class="co"># ancho columna 1 en pulgadas</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">width</span>(<span class="at">j =</span> <span class="dv">2</span>, <span class="at">width =</span> <span class="fl">3.60</span>)       <span class="co"># ancho columna 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
+<section id="httr2-peticiones-http-llamadas-a-la-api" class="level3">
+<h3 class="anchored" data-anchor-id="httr2-peticiones-http-llamadas-a-la-api">3.6 httr2 — Peticiones HTTP (llamadas a la API)</h3>
+<p><strong>httr2</strong> es el paquete moderno de R para hacer peticiones HTTP (la comunicación entre clientes y servidores web). Es la forma en que R “habla” con Supabase.</p>
+<section id="anatomía-de-una-petición-http-con-httr2" class="level4">
+<h4 class="anchored" data-anchor-id="anatomía-de-una-petición-http-con-httr2">Anatomía de una petición HTTP con httr2</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">request</span>(<span class="st">"https://mi-proyecto.supabase.co/rest/v1/sesiones"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">req_headers</span>(</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"apikey"</span>        <span class="ot">=</span> <span class="st">"mi_clave"</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Authorization"</span> <span class="ot">=</span> <span class="st">"Bearer mi_clave"</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Content-Type"</span>  <span class="ot">=</span> <span class="st">"application/json"</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">req_method</span>(<span class="st">"POST"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">req_body_json</span>(<span class="fu">list</span>(<span class="at">codigo =</span> <span class="st">"ABC123"</span>, <span class="at">datos =</span> <span class="st">"..."</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">req_timeout</span>(<span class="dv">60</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">req_error</span>(<span class="at">is_error =</span> \(r) <span class="cn">FALSE</span>) <span class="sc">|&gt;</span>   <span class="co"># no lanzar error en HTTP 4xx/5xx</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">req_perform</span>()                          <span class="co"># ejecutar la petición</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Los métodos HTTP</strong> que se usan: - <code>GET</code> — Leer datos (buscar una sesión) - <code>POST</code> — Crear datos (guardar una sesión nueva)</p>
+<p><strong>Headers de autenticación de Supabase:</strong> - <code>apikey</code>: La clave anónima del proyecto - <code>Authorization: Bearer &lt;clave&gt;</code>: Estándar JWT para identificarse</p>
+<hr>
+</section>
+</section>
+<section id="jsonlite-conversión-entre-r-y-json" class="level3">
+<h3 class="anchored" data-anchor-id="jsonlite-conversión-entre-r-y-json">3.7 jsonlite — Conversión entre R y JSON</h3>
+<p><strong>JSON</strong> (JavaScript Object Notation) es el formato estándar para intercambiar datos en APIs web. <code>jsonlite</code> convierte entre listas/data.frames de R y texto JSON.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># R → JSON (para enviar a Supabase)</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">req_body_json</span>(<span class="fu">list</span>(<span class="at">codigo =</span> <span class="st">"ABC123"</span>, <span class="at">datos_json =</span> lista_datos))</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co"># JSON → R (para leer desde Supabase)</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">resp_body_json</span>(resp, <span class="at">simplifyVector =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
+<section id="lubridate-manejo-de-fechas" class="level3">
+<h3 class="anchored" data-anchor-id="lubridate-manejo-de-fechas">3.8 lubridate — Manejo de fechas</h3>
+<p><strong>lubridate</strong> simplifica el trabajo con fechas en R.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">month</span>(<span class="fu">Sys.Date</span>())   <span class="co"># mes actual como número</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">year</span>(<span class="fu">Sys.Date</span>())    <span class="co"># año actual como número</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">as.Date</span>(input<span class="sc">$</span>fecha_emision)  <span class="co"># convertir texto a fecha</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
+<section id="yaml-configuración-del-equipo" class="level3">
+<h3 class="anchored" data-anchor-id="yaml-configuración-del-equipo">3.9 YAML — Configuración del equipo</h3>
+<p><strong>YAML</strong> (YAML Ain’t Markup Language) es un formato legible por humanos para datos estructurados, muy usado en configuración. El archivo <code>config/equipo.yml</code> guarda los datos del equipo sin tocar el código.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(yaml)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>config <span class="ot">&lt;-</span> yaml<span class="sc">::</span><span class="fu">read_yaml</span>(<span class="st">"config/equipo.yml"</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co"># config$equipo es ahora una lista de miembros</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
+</section>
+<section id="pasos-del-proceso-de-desarrollo" class="level2">
+<h2 class="anchored" data-anchor-id="pasos-del-proceso-de-desarrollo">4. Pasos del proceso de desarrollo</h2>
+<section id="fase-1-análisis-del-problema-y-diseño" class="level3">
+<h3 class="anchored" data-anchor-id="fase-1-análisis-del-problema-y-diseño">Fase 1 — Análisis del problema y diseño</h3>
+<p><strong>Paso 1: Entender el documento modelo</strong> - Se analizó el <code>informe modelo.docx</code> para entender el formato exacto: encabezado institucional, campos de metadatos, listado de actividades, sección de firmas y anexos con imágenes.</p>
+<p><strong>Paso 2: Definir los datos necesarios</strong> - ¿Qué introduce el usuario? → Nombre, convenio, mes/año, actividades, imágenes, firma - ¿Qué es fijo? → Logo, dirección física, texto institucional, fuentes - ¿Qué varía por profesional? → Nombre, N° convenio, supervisor (→ <code>equipo.yml</code>)</p>
+<p><strong>Paso 3: Diseñar el flujo de usuario</strong></p>
+<pre><code>Seleccionar nombre → Elegir período → Agregar actividades → Descargar .docx</code></pre>
+<hr>
+</section>
+<section id="fase-2-construcción-de-la-generación-de-documentos" class="level3">
+<h3 class="anchored" data-anchor-id="fase-2-construcción-de-la-generación-de-documentos">Fase 2 — Construcción de la generación de documentos</h3>
+<p><strong>Paso 4: Recrear el encabezado en officer</strong> El encabezado tiene logo + texto institucional en dos columnas. La solución fue usar <code>flextable</code> dentro del <code>.docx</code>, ya que officer solo maneja tablas simples y flextable permite composición avanzada (insertar imagen dentro de celda, combinar celdas, controlar padding por celda individualmente).</p>
+<p><strong>Paso 5: Definir los estilos de texto</strong> Se identificaron todas las variantes de texto del modelo (fuente, tamaño, negrita, color) y se crearon los <code>fp_text()</code> correspondientes con nombres descriptivos (<code>fp_tit</code>, <code>fp_sub</code>, <code>fp_bod</code>, etc.) para usarlos de forma consistente.</p>
+<p><strong>Paso 6: Implementar la función <code>generar_docx()</code></strong> Se construyó la función que recibe los datos del formulario y produce el documento. El orden refleja la estructura del informe: encabezado → títulos → metadatos → actividades → firmas → salto de página → anexos con imágenes.</p>
+<p><strong>Paso 7: Escalar imágenes correctamente</strong> Las imágenes adjuntas tienen diferentes proporciones. La función <code>escalar_imagen()</code> lee las dimensiones reales del archivo y calcula el tamaño máximo que cabe en la página respetando la proporción original (<code>aspect ratio</code>).</p>
+<hr>
+</section>
+<section id="fase-3-construcción-de-la-interfaz-shiny" class="level3">
+<h3 class="anchored" data-anchor-id="fase-3-construcción-de-la-interfaz-shiny">Fase 3 — Construcción de la interfaz Shiny</h3>
+<p><strong>Paso 8: Diseñar el layout</strong> Se eligió <code>page_sidebar()</code> de bslib por su estructura natural para este tipo de formulario: controles en el sidebar (datos del profesional, período) y área principal con pestañas (formulario de actividades | vista previa).</p>
+<p><strong>Paso 9: Gestión dinámica de actividades</strong> Las actividades son dinámicas: el usuario puede agregar N actividades. La solución fue almacenarlas en <code>reactiveValues$actividades</code> (una lista). Al hacer clic en “Agregar actividad”, se añade un elemento a la lista. La UI se genera dinámicamente con <code>renderUI</code> iterando sobre esa lista.</p>
+<p><strong>Paso 10: Reset del file input</strong> Shiny no permite limpiar un <code>fileInput</code> directamente. La solución implementada es usar un contador (<code>img_counter</code>) para re-renderizar el <code>fileInput</code> con un nuevo <code>id</code> cada vez que se agrega una actividad, lo que hace que aparezca vacío.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>output<span class="sc">$</span>file_input_ui <span class="ot">&lt;-</span> <span class="fu">renderUI</span>({</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fileInput</span>(<span class="fu">paste0</span>(<span class="st">"imgs_act_"</span>, rv<span class="sc">$</span>img_counter), ...)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Paso 11: Firma del prestador</strong> Se implementó un <code>fileInput</code> para subir la imagen de la firma. La imagen se copia a un directorio temporal de la sesión y se pasa a <code>generar_docx()</code>.</p>
+<hr>
+</section>
+<section id="fase-4-integración-con-supabase-persistencia-en-la-nube" class="level3">
+<h3 class="anchored" data-anchor-id="fase-4-integración-con-supabase-persistencia-en-la-nube">Fase 4 — Integración con Supabase (persistencia en la nube)</h3>
+<p><strong>Paso 12: Crear el proyecto en Supabase</strong> - Crear cuenta en supabase.com - Crear nuevo proyecto (elige región → South America) - El proyecto provee automáticamente: - Una base de datos PostgreSQL - Una API REST (PostgREST) para esa base de datos - Un sistema de Storage para archivos - Una URL y una clave anónima (<code>anon key</code>)</p>
+<p><strong>Paso 13: Crear la tabla <code>sesiones</code> en PostgreSQL</strong> Desde el SQL Editor de Supabase, se ejecuta:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> sesiones (</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">id</span>            BIGSERIAL <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  codigo        TEXT <span class="kw">UNIQUE</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  datos_json    JSONB,</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  n_actividades <span class="dt">INTEGER</span> <span class="kw">DEFAULT</span> <span class="dv">0</span>,</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  n_imagenes    <span class="dt">INTEGER</span> <span class="kw">DEFAULT</span> <span class="dv">0</span>,</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  created_at    TIMESTAMPTZ <span class="kw">DEFAULT</span> NOW()</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>La columna <code>datos_json</code> es de tipo <code>JSONB</code> (JSON binario): permite guardar estructuras complejas (listas anidadas) sin necesidad de crear múltiples tablas.</p>
+<p><strong>Paso 14: Crear el bucket de Storage</strong> En el panel Storage de Supabase se creó el bucket <code>sesiones</code>. Cada sesión guarda sus archivos en una carpeta con el código como nombre:</p>
+<pre><code>sesiones/
+  ABC123/
+    firma.png
+    act01_img01.jpg
+    act02_img01.jpg</code></pre>
+<p><strong>Paso 15: Configurar Row Level Security (RLS)</strong> Supabase usa RLS para controlar quién puede leer/escribir. Para esta app (uso interno, clave anónima compartida), se permite acceso total con la clave anónima:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Habilitar RLS</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> sesiones <span class="kw">ENABLE</span> <span class="kw">ROW</span> <span class="kw">LEVEL</span> SECURITY;</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co">-- Permitir INSERT con clave anónima</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> POLICY <span class="ot">"anon insert"</span> <span class="kw">ON</span> sesiones <span class="cf">FOR</span> <span class="kw">INSERT</span> <span class="kw">TO</span> anon <span class="kw">WITH</span> <span class="kw">CHECK</span> (<span class="kw">true</span>);</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="co">-- Permitir SELECT con clave anónima</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> POLICY <span class="ot">"anon select"</span> <span class="kw">ON</span> sesiones <span class="cf">FOR</span> <span class="kw">SELECT</span> <span class="kw">TO</span> anon <span class="kw">USING</span> (<span class="kw">true</span>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Paso 16: Escribir el módulo <code>supabase.R</code></strong> Se creó el archivo con las funciones que encapsulan toda la lógica de Supabase: - <code>sb_disponible()</code> — verifica que las credenciales estén configuradas - <code>sb_request()</code> — construye la petición HTTP base con los headers correctos - <code>sb_guardar_sesion()</code> — serializa los datos, inserta en PostgreSQL y sube imágenes - <code>sb_cargar_sesion()</code> — busca el registro, descarga imágenes, reconstruye el estado</p>
+<p><strong>Paso 17: Integrar el módulo en <code>app.R</code></strong> Se agregaron dos botones en el sidebar (Guardar / Cargar sesión) que solo aparecen cuando Supabase está configurado (<code>if (sb_disponible())</code>). Esto hace que la app funcione sin Supabase si las variables de entorno no están definidas.</p>
+<hr>
+</section>
+<section id="fase-5-configuración-para-publicación" class="level3">
+<h3 class="anchored" data-anchor-id="fase-5-configuración-para-publicación">Fase 5 — Configuración para publicación</h3>
+<p><strong>Paso 18: Configurar <code>.Renviron</code></strong> Las credenciales de Supabase se guardan en <code>.Renviron</code> (que R carga automáticamente al iniciar). En shinyapps.io, se configuran como variables de entorno en el panel de la app.</p>
+<p><strong>Paso 19: Crear <code>.rscignore</code></strong> Este archivo le dice a <code>rsconnect</code> qué archivos NO subir al publicar (imágenes temporales, archivos <code>.env</code>, etc.).</p>
+<hr>
+</section>
+</section>
+<section id="supabase-en-profundidad" class="level2">
+<h2 class="anchored" data-anchor-id="supabase-en-profundidad">5. Supabase en profundidad</h2>
+<section id="qué-es-supabase" class="level3">
+<h3 class="anchored" data-anchor-id="qué-es-supabase">¿Qué es Supabase?</h3>
+<p>Supabase es una plataforma <strong>Backend-as-a-Service (BaaS)</strong> de código abierto. Es el equivalente moderno de Firebase pero usando tecnologías estándar:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Supabase</th>
+<th>Tecnología subyacente</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Base de datos</td>
+<td>PostgreSQL</td>
+</tr>
+<tr class="even">
+<td>API automática</td>
+<td>PostgREST (REST sobre PostgreSQL)</td>
+</tr>
+<tr class="odd">
+<td>Autenticación</td>
+<td>GoTrue</td>
+</tr>
+<tr class="even">
+<td>Storage</td>
+<td>MinIO / S3-compatible</td>
+</tr>
+<tr class="odd">
+<td>Edge Functions</td>
+<td>Deno</td>
+</tr>
+<tr class="even">
+<td>Realtime</td>
+<td>Elixir/Phoenix channels</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="qué-se-usa-en-este-proyecto" class="level3">
+<h3 class="anchored" data-anchor-id="qué-se-usa-en-este-proyecto">¿Qué se usa en este proyecto?</h3>
+<section id="base-de-datos-postgresql-via-rest-api" class="level4">
+<h4 class="anchored" data-anchor-id="base-de-datos-postgresql-via-rest-api">1. Base de datos PostgreSQL (via REST API)</h4>
+<p>La tabla <code>sesiones</code> almacena un registro por cada sesión guardada. El campo <code>datos_json</code> (tipo JSONB) guarda toda la información del informe como un objeto JSON anidado:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"meta"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"nombre"</span><span class="fu">:</span> <span class="st">"Claudio Marcelo Miño Ortiz"</span><span class="fu">,</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"convenio"</span><span class="fu">:</span> <span class="st">"91075"</span><span class="fu">,</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"supervisor"</span><span class="fu">:</span> <span class="st">"Felipe Lagos R."</span><span class="fu">,</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"mes"</span><span class="fu">:</span> <span class="dv">3</span><span class="fu">,</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"anio"</span><span class="fu">:</span> <span class="dv">2026</span><span class="fu">,</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"fecha_emision"</span><span class="fu">:</span> <span class="st">"2026-03-24"</span><span class="fu">,</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"receso"</span><span class="fu">:</span> <span class="st">""</span><span class="fu">,</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"tiene_firma"</span><span class="fu">:</span> <span class="kw">true</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"actividades"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"tipo"</span><span class="fu">:</span> <span class="st">"trabajo_gabinete"</span><span class="fu">,</span></span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"tipo_label"</span><span class="fu">:</span> <span class="st">"Trabajo de gabinete"</span><span class="fu">,</span></span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"descripcion"</span><span class="fu">:</span> <span class="st">"Análisis de datos estadísticos..."</span><span class="fu">,</span></span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"n_imgs"</span><span class="fu">:</span> <span class="dv">2</span><span class="fu">,</span></span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"img_nombres"</span><span class="fu">:</span> <span class="ot">[</span><span class="st">"act01_img01.jpg"</span><span class="ot">,</span> <span class="st">"act01_img02.jpg"</span><span class="ot">]</span></span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>¿Por qué JSONB en lugar de normalizar en múltiples tablas?</strong> Para este caso de uso (guardar/restaurar un borrador) es más simple y eficiente guardar todo como JSON. No necesitamos hacer consultas complejas sobre los datos.</p>
+</section>
+<section id="postgrest-la-api-automática" class="level4">
+<h4 class="anchored" data-anchor-id="postgrest-la-api-automática">2. PostgREST — La API automática</h4>
+<p>PostgREST lee la estructura de la base de datos PostgreSQL y genera automáticamente una API REST. Cada tabla se convierte en un endpoint:</p>
+<pre><code>GET  /rest/v1/sesiones?codigo=eq.ABC123   → devuelve la sesión ABC123
+POST /rest/v1/sesiones                    → crea una nueva sesión</code></pre>
+<p>Los <strong>filtros</strong> siguen la sintaxis <code>campo=operador.valor</code>: - <code>eq.</code> — igual (equal) - <code>gt.</code> — mayor que - <code>lt.</code> — menor que - <code>like.</code> — LIKE de SQL</p>
+</section>
+<section id="storage-almacenamiento-de-archivos" class="level4">
+<h4 class="anchored" data-anchor-id="storage-almacenamiento-de-archivos">3. Storage — Almacenamiento de archivos</h4>
+<p>El Storage de Supabase es compatible con la API de Amazon S3. Los archivos se organizan en <strong>buckets</strong> (contenedores) y dentro de ellos en rutas de directorio arbitrarias.</p>
+<pre><code>Ruta: POST /storage/v1/object/sesiones/ABC123/firma.png
+      ↑ bucket        ↑ carpeta (código) ↑ nombre del archivo</code></pre>
+</section>
+<section id="autenticación-con-jwt" class="level4">
+<h4 class="anchored" data-anchor-id="autenticación-con-jwt">4. Autenticación con JWT</h4>
+<p>La <code>anon key</code> (clave anónima) es un <strong>JWT</strong> (JSON Web Token): un token criptográficamente firmado que identifica al cliente como “anónimo” (sin autenticación de usuario). El servidor verifica la firma del token sin necesidad de consultar una base de datos.</p>
+<pre><code>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.
+eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InByb3llY3RvIiwicm9sZSI6ImFub24ifQ.
+&lt;firma&gt;</code></pre>
+<p>La estructura de un JWT son 3 partes en Base64 separadas por puntos: <code>header.payload.signature</code>. El payload decodificado contiene <code>"role": "anon"</code>, que PostgreSQL usa en las políticas RLS.</p>
+</section>
+<section id="row-level-security-rls" class="level4">
+<h4 class="anchored" data-anchor-id="row-level-security-rls">5. Row Level Security (RLS)</h4>
+<p>RLS es una función de PostgreSQL que evalúa una política por cada fila antes de permitir leer o escribir. En Supabase, el rol del JWT determina qué políticas aplican:</p>
+<pre><code>Usuario con JWT "anon" → aplica policies FOR anon
+Usuario autenticado    → aplica policies FOR authenticated</code></pre>
+<hr>
+</section>
+</section>
+</section>
+<section id="cómo-fluyen-los-datos-dentro-de-la-app" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-fluyen-los-datos-dentro-de-la-app">6. Cómo fluyen los datos dentro de la app</h2>
+<section id="flujo-de-guardado-de-sesión" class="level3">
+<h3 class="anchored" data-anchor-id="flujo-de-guardado-de-sesión">Flujo de guardado de sesión</h3>
+<pre><code>Usuario hace clic "Guardar sesión"
+        │
+        ↓
+observeEvent(input$btn_guardar_sesion)
+        │
+        ├─ Construye meta_inputs desde los inputs del formulario
+        │
+        ↓
+sb_guardar_sesion(meta_inputs, rv$actividades, firma_path, img_tmp_dir)
+        │
+        ├─ 1. Genera código único de 6 caracteres
+        │     └─ Verifica en Supabase que no exista (GET /rest/v1/sesiones)
+        │
+        ├─ 2. Serializa actividades → elimina rutas locales, guarda solo basename
+        │
+        ├─ 3. POST /rest/v1/sesiones  →  inserta en PostgreSQL
+        │
+        ├─ 4. POST /storage/v1/object/sesiones/{codigo}/firma.png
+        │
+        └─ 5. POST /storage/v1/object/sesiones/{codigo}/act01_img01.jpg
+               ...
+        │
+        ↓
+Muestra modal con el código al usuario</code></pre>
+</section>
+<section id="flujo-de-carga-de-sesión" class="level3">
+<h3 class="anchored" data-anchor-id="flujo-de-carga-de-sesión">Flujo de carga de sesión</h3>
+<pre><code>Usuario ingresa código + hace clic "Cargar sesión"
+        │
+        ↓
+observeEvent(input$btn_cargar_sesion)
+        │
+        ↓
+sb_cargar_sesion(codigo, img_tmp_dir)
+        │
+        ├─ 1. GET /rest/v1/sesiones?codigo=eq.ABC123  →  lee datos de PostgreSQL
+        │
+        ├─ 2. GET /storage/v1/object/sesiones/ABC123/firma.png  → descarga a /tmp/
+        │
+        ├─ 3. GET /storage/v1/object/sesiones/ABC123/act01_img01.jpg  → descarga
+        │
+        └─ 4. Devuelve lista con meta + actividades + firma_path (rutas locales)
+        │
+        ↓
+App actualiza rv$actividades, inputs del formulario → UI se reconstruye</code></pre>
+<hr>
+</section>
+</section>
+<section id="conceptos-clave-de-rshiny-usados-aquí" class="level2">
+<h2 class="anchored" data-anchor-id="conceptos-clave-de-rshiny-usados-aquí">7. Conceptos clave de R/Shiny usados aquí</h2>
+<section id="el-operador-pipe" class="level3">
+<h3 class="anchored" data-anchor-id="el-operador-pipe">El operador pipe <code>|&gt;</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">request</span>(url) <span class="sc">|&gt;</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">req_headers</span>(...) <span class="sc">|&gt;</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">req_method</span>(<span class="st">"POST"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">req_perform</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>El pipe pasa el resultado de la expresión anterior como <strong>primer argumento</strong> de la siguiente función. Es equivalente a escribir funciones anidadas: <code>req_perform(req_method(req_headers(request(url), ...), "POST"))</code>, pero mucho más legible. En R base (≥ 4.1) es <code>|&gt;</code>. En el tidyverse es <code>%&gt;%</code>.</p>
+</section>
+<section id="operador-de-coalescencia-nula" class="level3">
+<h3 class="anchored" data-anchor-id="operador-de-coalescencia-nula">Operador de coalescencia nula <code>%||%</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="st">`</span><span class="at">%||%</span><span class="st">`</span> <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y) <span class="cf">if</span> (<span class="fu">is.null</span>(x) <span class="sc">||</span> <span class="fu">length</span>(x) <span class="sc">==</span> <span class="dv">0</span>) y <span class="cf">else</span> x</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Uso:</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>act_json<span class="sc">$</span>tipo <span class="sc">%||%</span> <span class="st">"otro"</span>  <span class="co"># si tipo es NULL, usar "otro"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Este operador, definido en <code>supabase.R</code>, devuelve el valor de la derecha si el de la izquierda es NULL o vacío. Es un patrón muy común en R funcional.</p>
+</section>
+<section id="trycatch-manejo-de-errores" class="level3">
+<h3 class="anchored" data-anchor-id="trycatch-manejo-de-errores"><code>tryCatch</code> — Manejo de errores</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tryCatch</span>({</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  dims <span class="ot">&lt;-</span> <span class="cf">if</span> (ext <span class="sc">==</span> <span class="st">"png"</span>) <span class="fu">dim</span>(png<span class="sc">::</span><span class="fu">readPNG</span>(img_path)) <span class="cf">else</span> ...</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">h =</span> d[<span class="dv">1</span>], <span class="at">w =</span> d[<span class="dv">2</span>])</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>}, <span class="at">error =</span> <span class="cf">function</span>(e) <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>tryCatch</code> captura errores para que la app no se caiga si una imagen está corrupta o no se puede leer. Es el equivalente de <code>try/except</code> en Python.</p>
+</section>
+<section id="withprogress-barra-de-progreso" class="level3">
+<h3 class="anchored" data-anchor-id="withprogress-barra-de-progreso"><code>withProgress</code> — Barra de progreso</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">withProgress</span>(<span class="at">message =</span> <span class="st">"Guardando sesión..."</span>, <span class="at">value =</span> <span class="fl">0.2</span>, {</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  res <span class="ot">&lt;-</span> <span class="fu">sb_guardar_sesion</span>(...)</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">setProgress</span>(<span class="fl">1.0</span>)</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Muestra una barra de progreso mientras se ejecuta una operación lenta (como subir imágenes a Supabase). Imprescindible para dar feedback visual al usuario en operaciones de red.</p>
+</section>
+<section id="downloadhandler-descargar-archivos" class="level3">
+<h3 class="anchored" data-anchor-id="downloadhandler-descargar-archivos"><code>downloadHandler</code> — Descargar archivos</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>output<span class="sc">$</span>descargar <span class="ot">&lt;-</span> <span class="fu">downloadHandler</span>(</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">filename =</span> <span class="cf">function</span>() <span class="fu">paste0</span>(<span class="st">"informe_"</span>, <span class="fu">Sys.Date</span>(), <span class="st">".docx"</span>),</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">content  =</span> <span class="cf">function</span>(file) {</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    doc <span class="ot">&lt;-</span> <span class="fu">generar_docx</span>(meta, rv<span class="sc">$</span>actividades)</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>(doc, <span class="at">target =</span> file)</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>downloadHandler</code> es el mecanismo de Shiny para que el usuario pueda descargar un archivo generado dinámicamente. La función <code>content</code> recibe la ruta temporal donde Shiny espera que el archivo sea escrito.</p>
+<hr>
+</section>
+</section>
+<section id="variables-de-entorno-y-seguridad" class="level2">
+<h2 class="anchored" data-anchor-id="variables-de-entorno-y-seguridad">8. Variables de entorno y seguridad</h2>
+<section id="por-qué-no-escribir-las-credenciales-directamente-en-el-código" class="level3">
+<h3 class="anchored" data-anchor-id="por-qué-no-escribir-las-credenciales-directamente-en-el-código">¿Por qué no escribir las credenciales directamente en el código?</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># MAL: credencial expuesta en el código</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>sb_url <span class="ot">&lt;-</span> <span class="st">"https://mi-proyecto.supabase.co"</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>sb_key <span class="ot">&lt;-</span> <span class="st">"eyJhbGci..."</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="co"># BIEN: leer desde variable de entorno</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>sb_url <span class="ot">&lt;-</span> <span class="fu">Sys.getenv</span>(<span class="st">"SUPABASE_URL"</span>)</span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>sb_key <span class="ot">&lt;-</span> <span class="fu">Sys.getenv</span>(<span class="st">"SUPABASE_ANON_KEY"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Si las credenciales están en el código y el código se sube a GitHub, cualquier persona con acceso al repositorio puede acceder a tu base de datos. Las variables de entorno permiten que las credenciales existan solo en la máquina donde corren (en el archivo <code>.Renviron</code> localmente, o como “Environment Variables” en shinyapps.io).</p>
+</section>
+<section id="gitignore-y-.rscignore" class="level3">
+<h3 class="anchored" data-anchor-id="gitignore-y-.rscignore"><code>.gitignore</code> y <code>.rscignore</code></h3>
+<p>El archivo <code>.Renviron</code> <strong>nunca</strong> debe subirse a Git. Se agrega a <code>.gitignore</code>:</p>
+<pre><code>.Renviron</code></pre>
+<p>El archivo <code>.rscignore</code> le dice a <code>rsconnect</code> (el paquete para publicar en shinyapps.io) qué archivos omitir al hacer deploy.</p>
+<hr>
+</section>
+</section>
+<section id="deployment-publicar-la-app" class="level2">
+<h2 class="anchored" data-anchor-id="deployment-publicar-la-app">9. Deployment (publicar la app)</h2>
+<section id="shinyapps.io-opción-gratuita" class="level3">
+<h3 class="anchored" data-anchor-id="shinyapps.io-opción-gratuita">shinyapps.io (opción gratuita)</h3>
+<p>shinyapps.io es el servicio cloud de Posit para publicar apps Shiny. El plan gratuito ofrece 5 aplicaciones y 25 horas/mes de uso.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Instalar rsconnect</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"rsconnect"</span>)</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Configurar la cuenta (tokens en shinyapps.io → Account → Tokens)</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>rsconnect<span class="sc">::</span><span class="fu">setAccountInfo</span>(</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">name   =</span> <span class="st">"tu-usuario"</span>,</span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">token  =</span> <span class="st">"XXXXX"</span>,</span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">secret =</span> <span class="st">"XXXXX"</span></span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Publicar</span></span>
+<span id="cb35-12"><a href="#cb35-12" aria-hidden="true" tabindex="-1"></a>rsconnect<span class="sc">::</span><span class="fu">deployApp</span>(<span class="st">"ruta/al/proyecto"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Configurar variables de entorno en shinyapps.io:</strong> En el dashboard de la app → Settings → Environment Variables:</p>
+<pre><code>SUPABASE_URL     = https://tu-proyecto.supabase.co
+SUPABASE_ANON_KEY = eyJhbGci...</code></pre>
+</section>
+<section id="alternativas-de-deployment" class="level3">
+<h3 class="anchored" data-anchor-id="alternativas-de-deployment">Alternativas de deployment</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Opción</th>
+<th>Costo</th>
+<th>Requiere</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>shinyapps.io (free)</td>
+<td>Gratis</td>
+<td>Solo una cuenta Posit</td>
+</tr>
+<tr class="even">
+<td>shinyapps.io (starter)</td>
+<td>~$13/mes</td>
+<td>Más horas, más apps</td>
+</tr>
+<tr class="odd">
+<td>Shiny Server (propio)</td>
+<td>Gratis (open source)</td>
+<td>Servidor Linux</td>
+</tr>
+<tr class="even">
+<td>Posit Connect</td>
+<td>De pago</td>
+<td>Servidor corporativo</td>
+</tr>
+<tr class="odd">
+<td>Render.com</td>
+<td>Gratis/de pago</td>
+<td>Docker, más técnico</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="áreas-de-estudio-recomendadas" class="level2">
+<h2 class="anchored" data-anchor-id="áreas-de-estudio-recomendadas">10. Áreas de estudio recomendadas</h2>
+<p>Basado en las tecnologías de este proyecto, estas son las áreas prioritarias para profundizar, ordenadas de más a menos relevante para el trabajo actual:</p>
+<section id="nivel-1-fundamentos-directamente-aplicables" class="level3">
+<h3 class="anchored" data-anchor-id="nivel-1-fundamentos-directamente-aplicables">Nivel 1 — Fundamentos directamente aplicables</h3>
+<section id="r-y-tidyverse" class="level4">
+<h4 class="anchored" data-anchor-id="r-y-tidyverse">R y tidyverse</h4>
+<ul>
+<li><strong>Recursos:</strong> <a href="https://r4ds.hadley.nz/">R for Data Science (Hadley Wickham)</a> — libro completo y gratuito</li>
+<li><strong>Temas clave:</strong> pipes, funciones, listas, purrr (map/lapply), manejo de strings con stringr</li>
+<li><strong>Por qué:</strong> Es la base de todo el proyecto. Dominar listas anidadas y purrr hace el código más limpio.</li>
+</ul>
+</section>
+<section id="shiny-reactividad-avanzada" class="level4">
+<h4 class="anchored" data-anchor-id="shiny-reactividad-avanzada">Shiny — Reactividad avanzada</h4>
+<ul>
+<li><strong>Recursos:</strong> <a href="https://mastering-shiny.org/">Mastering Shiny (Hadley Wickham)</a> — libro completo y gratuito</li>
+<li><strong>Temas clave:</strong>
+<ul>
+<li><code>reactive()</code> vs <code>reactiveValues()</code> — cuándo usar cada uno</li>
+<li><code>observeEvent()</code> vs <code>observe()</code> — diferencias y casos de uso</li>
+<li>Módulos de Shiny — encapsular partes de la app en módulos reutilizables</li>
+<li><code>req()</code> — validar que inputs existan antes de usarlos</li>
+<li>Debugging en Shiny (browser(), reactlog)</li>
+</ul></li>
+<li><strong>Por qué:</strong> La base del proyecto. Los módulos son el siguiente paso natural.</li>
+</ul>
+</section>
+<section id="sql-y-postgresql" class="level4">
+<h4 class="anchored" data-anchor-id="sql-y-postgresql">SQL y PostgreSQL</h4>
+<ul>
+<li><strong>Recursos:</strong> <a href="https://www.postgresqltutorial.com/">PostgreSQL Tutorial</a></li>
+<li><strong>Temas clave:</strong>
+<ul>
+<li>SELECT, INSERT, UPDATE, DELETE</li>
+<li>WHERE, JOIN, GROUP BY</li>
+<li>Tipos de datos: TEXT, INTEGER, JSONB, TIMESTAMPTZ</li>
+<li>Índices (para acelerar consultas)</li>
+<li>Row Level Security (RLS)</li>
+<li>Funciones JSONB: <code>-&gt;</code>, <code>-&gt;&gt;</code>, <code>jsonb_set()</code></li>
+</ul></li>
+<li><strong>Por qué:</strong> Supabase usa PostgreSQL. Saber SQL permite hacer consultas más complejas, crear vistas, automatizaciones con triggers.</li>
+</ul>
+</section>
+</section>
+<section id="nivel-2-ampliar-capacidades-de-la-app" class="level3">
+<h3 class="anchored" data-anchor-id="nivel-2-ampliar-capacidades-de-la-app">Nivel 2 — Ampliar capacidades de la app</h3>
+<section id="apis-rest-y-http" class="level4">
+<h4 class="anchored" data-anchor-id="apis-rest-y-http">APIs REST y HTTP</h4>
+<ul>
+<li><strong>Recursos:</strong> <a href="https://www.oreilly.com/library/view/http-the-definitive/1565925092/">HTTP: The Definitive Guide</a> (libro) o tutoriales de MDN Web Docs</li>
+<li><strong>Temas clave:</strong>
+<ul>
+<li>Métodos: GET, POST, PUT, PATCH, DELETE</li>
+<li>Códigos de estado: 200, 201, 400, 401, 403, 404, 500</li>
+<li>Headers: Content-Type, Authorization, Accept</li>
+<li>Autenticación: Bearer tokens, API keys, OAuth 2.0</li>
+<li>JSON como formato de intercambio</li>
+</ul></li>
+<li><strong>Por qué:</strong> Todo lo que hace <code>supabase.R</code> es hablar con una API REST. Entender HTTP hace que puedas integrar cualquier servicio externo (Google, OpenAI, etc.)</li>
+</ul>
+</section>
+<section id="httr2-en-profundidad" class="level4">
+<h4 class="anchored" data-anchor-id="httr2-en-profundidad">httr2 en profundidad</h4>
+<ul>
+<li><strong>Recursos:</strong> <a href="https://httr2.r-lib.org/">Documentación oficial de httr2</a></li>
+<li><strong>Temas clave:</strong>
+<ul>
+<li><code>req_retry()</code> — reintentos automáticos ante errores de red</li>
+<li><code>req_throttle()</code> — limitar la tasa de peticiones</li>
+<li><code>req_cache()</code> — cachear respuestas</li>
+<li>Autenticación OAuth 2.0 con httr2</li>
+<li><code>req_perform_iterative()</code> — paginación automática</li>
+</ul></li>
+</ul>
+</section>
+<section id="officer-y-flextable-avanzados" class="level4">
+<h4 class="anchored" data-anchor-id="officer-y-flextable-avanzados">officer y flextable avanzados</h4>
+<ul>
+<li><strong>Recursos:</strong> <a href="https://davidgohel.github.io/officer/">Documentación de officer</a>, <a href="https://ardata-fr.github.io/flextable-book/">Documentación de flextable</a></li>
+<li><strong>Temas clave:</strong>
+<ul>
+<li>Usar un <code>.docx</code> existente como plantilla (<code>read_docx("plantilla.docx")</code>)</li>
+<li>Cursor y navegación por el documento</li>
+<li>Estilos de Word</li>
+<li>Tablas complejas con flextable (celdas combinadas, formato condicional)</li>
+<li>Generar presentaciones PowerPoint con <code>officer</code></li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="nivel-3-arquitectura-y-buenas-prácticas" class="level3">
+<h3 class="anchored" data-anchor-id="nivel-3-arquitectura-y-buenas-prácticas">Nivel 3 — Arquitectura y buenas prácticas</h3>
+<section id="módulos-de-shiny" class="level4">
+<h4 class="anchored" data-anchor-id="módulos-de-shiny">Módulos de Shiny</h4>
+<ul>
+<li><strong>Por qué es importante:</strong> Cuando la app crece, es difícil mantener todo en un solo archivo. Los módulos permiten encapsular UI + Server en unidades independientes y reutilizables.</li>
+<li><strong>Ejemplo aplicado:</strong> El formulario de actividades podría ser un módulo, la gestión de sesiones otro módulo.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ejemplo de módulo</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>actividadUI <span class="ot">&lt;-</span> <span class="cf">function</span>(id) {</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>  ns <span class="ot">&lt;-</span> <span class="fu">NS</span>(id)</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tagList</span>(</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">textAreaInput</span>(<span class="fu">ns</span>(<span class="st">"desc"</span>), <span class="st">"Descripción"</span>),</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">actionButton</span>(<span class="fu">ns</span>(<span class="st">"agregar"</span>), <span class="st">"Agregar"</span>)</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a>actividadServer <span class="ot">&lt;-</span> <span class="cf">function</span>(id) {</span>
+<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">moduleServer</span>(id, <span class="cf">function</span>(input, output, session) {</span>
+<span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># lógica del módulo</span></span>
+<span id="cb37-13"><a href="#cb37-13" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb37-14"><a href="#cb37-14" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="git-y-control-de-versiones" class="level4">
+<h4 class="anchored" data-anchor-id="git-y-control-de-versiones">Git y control de versiones</h4>
+<ul>
+<li><strong>Recursos:</strong> <a href="https://git-scm.com/book/es/v2">Pro Git (libro gratuito)</a></li>
+<li><strong>Temas clave:</strong> init, add, commit, push, pull, branches, merge, .gitignore</li>
+<li><strong>Por qué:</strong> El proyecto actualmente no usa Git. Usar Git (con un repo en GitHub) permite: historial de cambios, colaboración, recuperación ante errores, deploy automático.</li>
+</ul>
+</section>
+<section id="seguridad-en-aplicaciones-web" class="level4">
+<h4 class="anchored" data-anchor-id="seguridad-en-aplicaciones-web">Seguridad en aplicaciones web</h4>
+<ul>
+<li><strong>Temas clave:</strong>
+<ul>
+<li>Nunca exponer credenciales en el código</li>
+<li>HTTPS siempre en producción</li>
+<li>Validar y sanitizar inputs del usuario</li>
+<li>Principio de menor privilegio (usar la clave anon solo cuando es suficiente)</li>
+<li>Row Level Security para proteger datos por usuario</li>
+<li>Rate limiting para evitar abuso de la API</li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="nivel-4-expansión-del-stack-tecnológico" class="level3">
+<h3 class="anchored" data-anchor-id="nivel-4-expansión-del-stack-tecnológico">Nivel 4 — Expansión del stack tecnológico</h3>
+<section id="javascript-html-css-básico" class="level4">
+<h4 class="anchored" data-anchor-id="javascript-html-css-básico">JavaScript / HTML / CSS básico</h4>
+<ul>
+<li><strong>Recursos:</strong> <a href="https://developer.mozilla.org/es/">MDN Web Docs</a></li>
+<li><strong>Por qué:</strong> Shiny genera HTML. Entender HTML/CSS te permite personalizar la interfaz más allá de lo que bslib ofrece. Con <code>tags$</code> en Shiny puedes escribir HTML directamente.</li>
+</ul>
+</section>
+<section id="docker-para-deployment-avanzado" class="level4">
+<h4 class="anchored" data-anchor-id="docker-para-deployment-avanzado">Docker (para deployment avanzado)</h4>
+<ul>
+<li><strong>Recursos:</strong> <a href="https://docs.docker.com/get-started/">Docker Getting Started</a></li>
+<li><strong>Por qué:</strong> Para publicar en servidores propios, Docker empaqueta la app con todas sus dependencias, garantizando que funcione igual en cualquier servidor.</li>
+</ul>
+</section>
+<section id="supabase-avanzado" class="level4">
+<h4 class="anchored" data-anchor-id="supabase-avanzado">Supabase avanzado</h4>
+<ul>
+<li><strong>Temas clave:</strong>
+<ul>
+<li>Authentication — usuarios con email/password, Magic Link, OAuth (Google, GitHub)</li>
+<li>Edge Functions — lógica del servidor en JavaScript/Deno</li>
+<li>Realtime — actualizar la UI automáticamente cuando cambian datos en la BD</li>
+<li>Postgres Functions y Triggers — lógica en la base de datos</li>
+<li>Supabase CLI — gestión del proyecto desde terminal</li>
+</ul></li>
+</ul>
+<hr>
+</section>
+</section>
+</section>
+<section id="glosario-rápido" class="level2">
+<h2 class="anchored" data-anchor-id="glosario-rápido">Glosario rápido</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 59%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Término</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>API</td>
+<td>Interfaz de programación de aplicaciones — forma estándar de que sistemas se comuniquen</td>
+</tr>
+<tr class="even">
+<td>REST</td>
+<td>Estilo arquitectural para APIs usando HTTP</td>
+</tr>
+<tr class="odd">
+<td>JSON</td>
+<td>Formato de texto para intercambiar datos estructurados</td>
+</tr>
+<tr class="even">
+<td>JSONB</td>
+<td>JSON binario en PostgreSQL — indexable y consultable</td>
+</tr>
+<tr class="odd">
+<td>JWT</td>
+<td>JSON Web Token — token firmado criptográficamente para autenticación</td>
+</tr>
+<tr class="even">
+<td>RLS</td>
+<td>Row Level Security — control de acceso a nivel de fila en PostgreSQL</td>
+</tr>
+<tr class="odd">
+<td>BaaS</td>
+<td>Backend as a Service — plataforma que provee backend sin administrar servidores</td>
+</tr>
+<tr class="even">
+<td>YAML</td>
+<td>Formato de configuración legible por humanos</td>
+</tr>
+<tr class="odd">
+<td>Reactividad</td>
+<td>Paradigma donde las salidas se actualizan automáticamente cuando cambian las entradas</td>
+</tr>
+<tr class="even">
+<td>Pipe <code>|&gt;</code></td>
+<td>Operador que encadena funciones pasando el resultado de una como primer argumento de la siguiente</td>
+</tr>
+<tr class="odd">
+<td>Deploy</td>
+<td>Publicar una aplicación en un servidor para que sea accesible por otros</td>
+</tr>
+<tr class="even">
+<td>Variable de entorno</td>
+<td>Variable del sistema operativo usada para configuración sensible</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><em>Documento generado el 24 de marzo de 2026 — Unidad de Estudios Regionales, UMAG</em></p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

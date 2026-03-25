@@ -1,0 +1,34 @@
+# ============================================================
+# Configuración del equipo — UER UMAG
+# ============================================================
+# Edita este archivo para agregar o modificar miembros.
+# Mantén el formato exacto: guiones, comillas y sangría.
+#
+# Campos por miembro:
+#   nombre:     nombre completo tal como aparece en el informe
+#   convenio:   número de convenio de honorarios
+#   supervisor: nombre del supervisor directo
+# ============================================================
+
+equipo:
+
+  - nombre:     "Claudio Marcelo Miño Ortiz"
+    convenio:   "91075"
+    supervisor: "Felipe Lagos R."
+
+  - nombre:     "Antonieta Pavez"
+    convenio:   "XXXXX"
+    supervisor: "Felipe Lagos R."
+
+  - nombre:     "Andrea Retamal"
+    convenio:   "XXXXX"
+    supervisor: "Felipe Lagos R."
+
+  - nombre:     "Paulina Cabezas"
+    convenio:   "XXXXX"
+    supervisor: "Felipe Lagos R."
+
+  # Para agregar un nuevo miembro, copia y pega el bloque:
+  # - nombre:     "Nombre Apellido"
+  #   convenio:   "XXXXX"
+  #   supervisor: "Nombre Supervisor"
